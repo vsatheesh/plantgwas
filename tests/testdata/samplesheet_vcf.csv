@@ -1,0 +1,2 @@
+sample,input_type,fastq_1,fastq_2,vcf_barcode
+test_panel,vcf,,,test_panel.vcf.gz
