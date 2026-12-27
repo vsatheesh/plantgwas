@@ -42,7 +42,7 @@ workflow PLANTGWAS {
         .filter { meta, _files -> meta.input_type == 'vcf' }
         .map { meta, files -> [ meta, files[0]  ]  }
 
-    GENO_PREP(ch_vcf)
+    GENO_PREP(ch_vcf, params.max_missing_sample)
 
     ch_multiqc_files = ch_multiqc_files.mix(FASTQC.out.zip.map{ _meta, file -> file })
 
